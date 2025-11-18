@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Network Monitor - Post Feedback</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="/static/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="/static/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/css/style.css" rel="stylesheet">
+
+    <style>
+        /********** Post Feedback Page Specific CSS **********/
+        body.feedback-page-body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            padding-top: 75px; /* Added to account for fixed navbar */
+        }
+
+        .feedback-page-content-wrapper {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .feedback-page-form {
+            background-color: #1E1E1E;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 15px rgba(101, 181, 48, 0.2);
+        }
+
+        .feedback-page-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .feedback-page-th {
+            color: var(--primary);
+            font-size: 24px;
+            text-align: center;
+            padding-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .feedback-page-td {
+            padding: 12px 0;
+        }
+
+        .feedback-page-input {
+            width: 100%;
+            padding: 14px;
+            background-color: #252525;
+            border: 1px solid var(--secondary);
+            border-radius: 4px;
+            color: var(--light);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-page-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(101, 181, 48, 0.4);
+        }
+
+        .feedback-page-input::placeholder {
+            color: var(--secondary);
+        }
+
+        .feedback-page-button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .feedback-page-button:hover {
+            background-color: #5AA02C;
+            box-shadow: 0 0 10px rgba(101, 181, 48, 0.4);
+        }
+
+        .feedback-page-button:active {
+            transform: translateY(1px);
+        }
+
+        /* Adjust navbar to be fixed at the top and full width */
+        .navbar.sticky-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            background-color: #1E1E1E !important;
+        }
+
+        .navbar.sticky-top .nav-link,
+        .navbar.sticky-top .navbar-brand h2 {
+            color: var(--light) !important;
+        }
+
+        .navbar.sticky-top .nav-link:hover,
+        .navbar.sticky-top .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        .navbar.sticky-top .btn-square {
+            background-color: #252525 !important;
+        }
+
+        .navbar.sticky-top .btn-square:hover {
+            background-color: var(--primary) !important;
+            color: var(--dark) !important;
+        }
+
+        .navbar.sticky-top .navbar-toggler-icon {
+            filter: invert(1);
+        }
+    </style>
+</head>
+
+<body class="feedback-page-body">
+
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0 px-4 px-lg-5">
+        <a href="/temps/home/#" class="navbar-brand d-flex align-items-center">
+            <h2 class="m-0 text-primary">Network Monitor</h2>
+        </a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-4 py-lg-0">
+                <a href="/temps/user/" class="nav-item nav-link">Home</a>
+                <a href="#" class="nav-item nav-link">View History</a>
+<!--                <a href="#" class="nav-item nav-link active">Send Suggestions</a>-->
+                <a href = "/feedback/post_feedback/" class="nav-item nav-link">Send Feedback</a>
+                <a href="/faqs/view_faqs/" class="nav-item nav-link">Read Faqs</a>
+                <a href="/query/post_query/" class="nav-item nav-link">Ask a Question</a>
+                <a href ="#" class ="nav-item nav-link">Read Replies</a>
+                <a href="/temps/home/" class="nav-item nav-link">Log Out</a>
+        </div>
+        </div>
+    </nav>
+
+    <div class="feedback-page-content-wrapper">
+        <center>
+            <form method='post' class="feedback-page-form" enctype="multipart/form-data"> {% csrf_token %}
+                <table class="feedback-page-table">
+                    <tr>
+                        <th class="feedback-page-th">Feedback</th>
+                    </tr>
+                    <tr>
+                        <td class="feedback-page-td"><input type="text" name="feedback" placeholder="Enter your feedback" class="feedback-page-input"></td>
+                    </tr>
+                    <tr>
+                        <td class="feedback-page-td"><button type="Submit" class="feedback-page-button">Submit</button>
+                    </tr>
+                </table>
+            </form>
+        </center>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/lib/wow/wow.min.js"></script>
+    <script src="/static/lib/easing/easing.min.js"></script>
+    <script src="/static/lib/waypoints/waypoints.min.js"></script>
+    <script src="/static/lib/counterup/counterup.min.js"></script>
+    <script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="/static/lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="/static/lib/lightbox/js/lightbox.min.js"></script>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>

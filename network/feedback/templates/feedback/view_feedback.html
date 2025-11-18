@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Network Monitor - View Feedback</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="/static/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="/static/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/css/style.css" rel="stylesheet">
+
+    <style>
+        /********** View Feedback Page Specific CSS **********/
+        body.view-feedback-body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0;
+            margin: 0;
+            padding-top: 75px; /* Added to account for fixed navbar */
+        }
+
+        .view-feedback-table-container {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+            margin: 20px auto;
+            background-color: #1E1E1E;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(101, 181, 48, 0.2);
+            overflow-x: auto;
+        }
+
+        .view-feedback-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .view-feedback-table th,
+        .view-feedback-table td {
+            padding: 15px;
+            border: 1px solid #252525;
+            text-align: left;
+        }
+
+        .view-feedback-table th {
+            background-color: var(--primary);
+            color: var(--dark);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .view-feedback-table tr:nth-child(even) {
+            background-color: #2a2a2a;
+        }
+
+        /* Adjust navbar to be fixed at the top and full width */
+        .navbar.sticky-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            background-color: #1E1E1E !important;
+        }
+
+        .navbar.sticky-top .nav-link,
+        .navbar.sticky-top .navbar-brand h2 {
+            color: var(--light) !important;
+        }
+
+        .navbar.sticky-top .nav-link:hover,
+        .navbar.sticky-top .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        .navbar.sticky-top .btn-square {
+            background-color: #252525 !important;
+        }
+
+        .navbar.sticky-top .btn-square:hover {
+            background-color: var(--primary) !important;
+            color: var(--dark) !important;
+        }
+
+        .navbar.sticky-top .navbar-toggler-icon {
+            filter: invert(1);
+        }
+    </style>
+</head>
+
+<body class="view-feedback-body">
+
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0 px-4 px-lg-5">
+        <a href="/temps/home/#" class="navbar-brand d-flex align-items-center">
+            <h2 class="m-0 text-primary">Network Monitor</h2>
+        </a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-4 py-lg-0">
+                <a href="/temps/support/" class="nav-item nav-link">Home</a>
+                <a href="/faqs/post_faqs" class="nav-item nav-link">Post FAQs</a>
+                <a href="/feedback/view_feedback/" class="nav-item nav-link active">Read Feedbacks</a>
+                <a href="/query/reply_query/" class="nav-item nav-link">Reply Queries</a>
+                <a href="/temps/home/" class="nav-item nav-link">Log Out</a>
+            </div>
+
+<!--            <div class="h-100 d-lg-inline-flex align-items-center d-none">-->
+<!--                <a class="btn btn-square rounded-circle bg-light text-primary me-0" href=""><i class="fab fa-instagram"></i></a>-->
+<!--            </div>-->
+        </div>
+    </nav>
+
+    <div class="view-feedback-table-container">
+        <table class="view-feedback-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Feedback</th>
+                    <th>Time</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in feedback %}
+                <tr>
+                    <td>{{ i.user_id }}</td>
+                    <td>{{ i.feedback }}</td>
+                    <td>{{ i.time }}</td>
+                    <td>{{ i.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/lib/wow/wow.min.js"></script>
+    <script src="/static/lib/easing/easing.min.js"></script>
+    <script src="/static/lib/waypoints/waypoints.min.js"></script>
+    <script src="/static/lib/counterup/counterup.min.js"></script>
+    <script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="/static/lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="/static/lib/lightbox/js/lightbox.min.js"></script>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>
